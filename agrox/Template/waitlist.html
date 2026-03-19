@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Waitlist - Agro X</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <span>Agro X</span>
+            </div>
+            <div class="nav-links">
+                <span>Welcome, <span id="user-name"></span></span>
+                <button onclick="logout()" class="btn secondary">Logout</button>
+            </div>
+        </nav>
+
+        <div class="waitlist-status">
+            <h1>Your Waitlist Status</h1>
+            <div id="status-card" class="status-card">
+                <div class="loading">Loading your information...</div>
+            </div>
+            <div id="error-message" class="message error" style="display: none;"></div>
+        </div>
+
+        <div class="info">
+            <h3>What's Next?</h3>
+            <p>✅ <strong>Check your email</strong> - We've sent you a confirmation with your position.</p>
+            <p>📧 <strong>Stay tuned for updates</strong> - We'll keep you informed about our progress before launch.</p>
+            <p>Check your inbox for our updates (and spam folder too just in case).</p>
+        </div>
+    </div>
+
+    <script src="../../js/waitlist.js"></script>
+    <script>
+        // Ensure user is logged in
+        if (!requireAuth()) {
+            // already redirected
+        } else {
+            const user = getCurrentUser();
+            document.getElementById('user-name').textContent = user.name || user.email;
+
+            // Fetch waitlist status
+            loadWaitlistStatus(user.email);
+        }
+
+        async function loadWaitlistStatus(email) {
+            try {
+                const result = await checkWaitlist(email);
+                const statusDiv = document.getElementById('status-card');
+                if (result.status === 200) {
+                    if (result.data.exists) {
+                        const status = result.data.status;
+                        const registeredAt = result.data.registered_at ? new Date(result.data.registered_at).toLocaleDateString() : 'Not yet';
+                        statusDiv.innerHTML = `
+                            <div class="status-icon ${status}">
+                                <i class="fas ${status === 'registered' ? 'fa-check-circle' : 'fa-clock'}"></i>
+                            </div>
+                            <div class="status-details">
+                                <h3>Status: <span class="status-${status}">${status}</span></h3>
+                                <p>Email: ${email}</p>
+                                ${status === 'registered' ? `<p>Registered on: ${registeredAt}</p>` : '<p>You are on the waitlist. We\'ll notify you when we launch.</p>'}
+                            </div>
+                        `;
+                    } else {
+                        statusDiv.innerHTML = `
+                            <div class="status-icon warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="status-details">
+                                <h3>Not on waitlist</h3>
+                                <p>Your email is not on our waitlist. Would you like to <a href="#" onclick="openWaitlistModal()">join now</a>?</p>
+                            </div>
+                        `;
+                    }
+                } else {
+                    document.getElementById('error-message').style.display = 'block';
+                    document.getElementById('error-message').textContent = 'Error loading status. Please try again.';
+                }
+            } catch (error) {
+                document.getElementById('error-message').style.display = 'block';
+                document.getElementById('error-message').textContent = 'Cannot connect to server.';
+            }
+        }
+
+        // Optional: include waitlist modal again if needed
+    </script>
+</body>
+</html>

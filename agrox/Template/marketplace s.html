@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace - Agro X Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/marketplace.css">
+    <link rel="stylesheet" href="../../css/marketplace-enhanced.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-seedling"></i></div>
+                <div class="logo-text">Agro<span>X</span></div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="marketplace.html" class="active">Marketplace</a>
+                <a href="storage-dashboard.html">Storage</a>
+                <a href="logistics-dashboard.html">Logistics</a>
+                <a href="index.html#features">Resources</a>
+            </nav>
+
+            <div class="nav-cta">
+                <a href="register.html" class="btn primary">Join Waitlist</a>
+                <a href="sign in.html" class="btn ghost">Sign In</a>
+            </div>
+
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="marketplace-container" data-module="marketplace">
+        <div class="container">
+            <!-- Hero Banner -->
+            <div class="marketplace-hero">
+                <div class="hero-content">
+                    <h1>🌱 Fresh from Farm to Table</h1>
+                    <p>Connect with verified farmers, storage providers, and logistics partners in one transparent marketplace</p>
+                    <div class="hero-badges">
+                        <span class="badge"><i class="fas fa-check-circle"></i> 1000+ Farmers</span>
+                        <span class="badge"><i class="fas fa-check-circle"></i> Verified Sellers</span>
+                        <span class="badge"><i class="fas fa-check-circle"></i> Secure Trading</span>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-bubble">
+                        <span class="stat-number" id="stat-farmers">1.2K+</span>
+                        <span class="stat-label">Farmers</span>
+                    </div>
+                    <div class="stat-bubble">
+                        <span class="stat-number" id="stat-products">3.5K+</span>
+                        <span class="stat-label">Products</span>
+                    </div>
+                    <div class="stat-bubble">
+                        <span class="stat-number" id="stat-transactions">$2.4M</span>
+                        <span class="stat-label">Traded</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Marketplace Stats -->
+            <div class="marketplace-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-listings">1,245</div>
+                    <div class="stat-label">Active Listings</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-farmers">856</div>
+                    <div class="stat-label">Verified Farmers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-buyers">324</div>
+                    <div class="stat-label">Active Buyers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-waitlist">0</div>
+                    <div class="stat-label">On Waitlist</div>
+                </div>
+            </div>
+            
+            <!-- Waitlist Banner -->
+            <div class="waitlist-banner-modern">
+                <div class="banner-content">
+                    <div class="banner-text">
+                        <h3><i class="fas fa-rocket"></i> Early Access Available!</h3>
+                        <p>Join 500+ farmers and buyers waiting to access the full marketplace</p>
+                    </div>
+                    <a href="register.html" class="btn primary pulse-animation">
+                        <i class="fas fa-list-check"></i> Join Waitlist Now
+                    </a>
+                </div>
+                <div class="banner-progress">
+                    <div class="progress-info">
+                        <span>Launch Progress</span>
+                        <span id="launch-progress">78%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 78%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filters and Search -->
+            <div class="marketplace-filters glass-effect">
+                <div class="search-bar modern-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for fresh produce, storage facilities, or services..." id="search-input">
+                    <button class="search-button">Search</button>
+                </div>
+                
+                <div class="filter-controls">
+                    <div class="filter-group">
+                        <label><i class="fas fa-tag"></i> Category:</label>
+                        <select id="category-filter" class="modern-select">
+                            <option value="all">All Categories</option>
+                            <option value="produce">Farm Produce</option>
+                            <option value="storage">Storage Facilities</option>
+                            <option value="logistics">Logistics Services</option>
+                            <option value="inputs">Farming Inputs</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label><i class="fas fa-location-dot"></i> Location:</label>
+                        <select id="location-filter" class="modern-select">
+                            <option value="all">All Locations</option>
+                            <option value="north">Northern Region</option>
+                            <option value="south">Southern Region</option>
+                            <option value="east">Eastern Region</option>
+                            <option value="west">Western Region</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label><i class="fas fa-arrow-up-wide-short"></i> Sort By:</label>
+                        <select id="sort-filter" class="modern-select">
+                            <option value="newest">Newest First</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                        </select>
+                    </div>
+                    
+                    <button class="filter-toggle" id="advanced-filter-toggle">
+                        <i class="fas fa-sliders"></i> Filters
+                    </button>
+                </div>
+                
+                <div class="advanced-filters hidden" id="advanced-filters">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label>Price Range ($)</label>
+                            <div class="range-slider">
+                                <input type="range" min="0" max="1000" value="0" class="slider" id="price-min-slider">
+                                <input type="range" min="0" max="1000" value="1000" class="slider" id="price-max-slider">
+                                <div class="range-values">
+                                    <span id="price-min-val">$0</span>
+                                    <span>to</span>
+                                    <span id="price-max-val">$1000</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>Minimum Quantity (kg)</label>
+                            <input type="number" placeholder="e.g., 100" id="quantity-filter" class="modern-input">
+                        </div>
+                    </div>
+                    
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label>Certifications:</label>
+                            <div class="checkbox-group modern-checkbox">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="organic"> <span>🌱 Organic</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="fairtrade"> <span>🤝 Fair Trade</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="local"> <span>🏠 Local Produce</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="non-gmo"> <span>🚫 Non-GMO</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>Storage Type:</label>
+                            <div class="checkbox-group modern-checkbox">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="cold"> ❄️ Cold Storage
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="warehouse"> 🏢 Warehouse
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="silo"> 🌾 Silo
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-actions">
+                        <button class="secondary-button" id="reset-filters">Reset All</button>
+                        <button class="cta-button" id="apply-filters">Apply Filters</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Marketplace Content -->
+            <div class="marketplace-content">
+                <!-- Categories Sidebar -->
+                <aside class="categories-sidebar glass-effect">
+                    <h3><i class="fas fa-grid-2"></i> Categories</h3>
+                    <ul class="category-list modern-category-list">
+                        <li class="active" data-category="all">
+                            <i class="fas fa-layer-group"></i> All Listings
+                            <span class="category-count">1,245</span>
+                        </li>
+                        <li data-category="vegetables">
+                            <i class="fas fa-carrot"></i> Fresh Vegetables
+                            <span class="category-count">324</span>
+                        </li>
+                        <li data-category="fruits">
+                            <i class="fas fa-apple-alt"></i> Fresh Fruits
+                            <span class="category-count">287</span>
+                        </li>
+                        <li data-category="grains">
+                            <i class="fas fa-seedling"></i> Grains & Cereals
+                            <span class="category-count">198</span>
+                        </li>
+                        <li data-category="dairy">
+                            <i class="fas fa-cheese"></i> Dairy Products
+                            <span class="category-count">156</span>
+                        </li>
+                        <li data-category="meat">
+                            <i class="fas fa-drumstick-bite"></i> Meat & Poultry
+                            <span class="category-count">132</span>
+                        </li>
+                        <li data-category="storage">
+                            <i class="fas fa-warehouse"></i> Storage Facilities
+                            <span class="category-count">87</span>
+                        </li>
+                        <li data-category="logistics">
+                            <i class="fas fa-truck"></i> Logistics Services
+                            <span class="category-count">61</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="sidebar-section">
+                        <h4><i class="fas fa-bolt"></i> Quick Actions</h4>
+                        <div class="quick-actions-modern">
+                            <button class="quick-action-item" onclick="window.location.href='register.html'">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>List Product</span>
+                                <small>Join waitlist first</small>
+                            </button>
+                            <button class="quick-action-item" onclick="window.location.href='register.html'">
+                                <i class="fas fa-bell"></i>
+                                <span>Price Alerts</span>
+                                <small>Sign up to enable</small>
+                            </button>
+                            <button class="quick-action-item" onclick="window.location.href='register.html'">
+                                <i class="fas fa-heart"></i>
+                                <span>Saved Items</span>
+                                <small>Create account</small>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-section">
+                        <h4><i class="fas fa-chart-line"></i> Market Trends</h4>
+                        <div class="trend-list">
+                            <div class="trend-item">
+                                <div class="trend-info">
+                                    <span class="trend-name">🌾 Wheat</span>
+                                    <span class="trend-change up">↑ 5.2%</span>
+                                </div>
+                                <div class="trend-price">$245/ton</div>
+                            </div>
+                            <div class="trend-item">
+                                <div class="trend-info">
+                                    <span class="trend-name">🍅 Tomatoes</span>
+                                    <span class="trend-change down">↓ 2.1%</span>
+                                </div>
+                                <div class="trend-price">$1.2/kg</div>
+                            </div>
+                            <div class="trend-item">
+                                <div class="trend-info">
+                                    <span class="trend-name">🌽 Maize</span>
+                                    <span class="trend-change stable">→ 0%</span>
+                                </div>
+                                <div class="trend-price">$180/ton</div>
+                            </div>
+                            <div class="trend-item">
+                                <div class="trend-info">
+                                    <span class="trend-name">🥔 Potatoes</span>
+                                    <span class="trend-change up">↑ 3.8%</span>
+                                </div>
+                                <div class="trend-price">$0.8/kg</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-section">
+                        <h4><i class="fas fa-users"></i> Community</h4>
+                        <div class="community-stats">
+                            <div class="stat-row">
+                                <i class="fas fa-user-check"></i>
+                                <span>1,245 active farmers</span>
+                            </div>
+                            <div class="stat-row">
+                                <i class="fas fa-store"></i>
+                                <span>856 active buyers</span>
+                            </div>
+                            <div class="stat-row">
+                                <i class="fas fa-truck"></i>
+                                <span>124 logistics partners</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+                
+                <!-- Listings Grid -->
+                <section class="listings-grid">
+                    <div class="listings-header">
+                        <h2><span class="green">Fresh</span> From Farms Near You</h2>
+                        <div class="header-controls">
+                            <div class="view-toggle">
+                                <button class="view-option active" data-view="grid" title="Grid View">
+                                    <i class="fas fa-th-large"></i>
+                                </button>
+                                <button class="view-option" data-view="list" title="List View">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                            </div>
+                            <span class="listings-count" id="listings-count">Showing 12 items</span>
+                        </div>
+                    </div>
+                    
+                    <div class="listings-container grid-view" id="listings-container">
+                        <!-- Sample Listings (Will be replaced with dynamic data) -->
+                        <div class="listing-card premium-card">
+                            <div class="card-badge">Organic</div>
+                            <div class="card-image">
+                                <i class="fas fa-apple-alt"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="listing-title">Fresh Organic Apples</h3>
+                                <div class="listing-meta">
+                                    <span><i class="fas fa-user"></i> Green Valley Farm</span>
+                                    <span><i class="fas fa-map-pin"></i> Northern Region</span>
+                                </div>
+                                <div class="listing-price">$2.50 <span>/ kg</span></div>
+                                <div class="listing-stats">
+                                    <span><i class="fas fa-box"></i> 500 kg left</span>
+                                    <span><i class="fas fa-star"></i> 4.8 (120)</span>
+                                </div>
+                                <div class="listing-actions">
+                                    <button class="listing-button primary disabled" disabled>
+                                        <i class="fas fa-lock"></i> Join Waitlist
+                                    </button>
+                                    <button class="listing-button secondary bookmark-btn disabled" disabled>
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                                <div class="waitlist-overlay">
+                                    <p><i class="fas fa-clock"></i> Available after launch</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- More sample listings... -->
+                    </div>
+                    
+                    <div class="pagination-modern">
+                        <button class="pagination-arrow disabled">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="pagination-numbers">
+                            <span class="page-number active">1</span>
+                            <span class="page-number">2</span>
+                            <span class="page-number">3</span>
+                            <span class="page-number">4</span>
+                            <span class="page-number">5</span>
+                            <span class="page-dots">...</span>
+                            <span class="page-number">12</span>
+                        </div>
+                        <button class="pagination-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Waitlist CTA Modal (Shows for non-registered users) -->
+    <div class="waitlist-popup" id="waitlist-popup" style="display: none;">
+        <div class="popup-content">
+            <button class="popup-close" id="close-waitlist-popup">&times;</button>
+            <div class="popup-icon">
+                <i class="fas fa-seedling"></i>
+            </div>
+            <h3>Early Access Required</h3>
+            <p>Join our waitlist to get early access to the marketplace and be among the first to trade!</p>
+            <div class="popup-stats">
+                <div class="stat">
+                    <span class="stat-number" id="popup-waitlist-count">0</span>
+                    <span class="stat-label">Already Joined</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">Q2 2026</span>
+                    <span class="stat-label">Expected Launch</span>
+                </div>
+            </div>
+            <div class="popup-actions">
+                <a href="register.html" class="btn primary">Join Waitlist Now</a>
+                <button class="btn ghost" id="maybe-later">Maybe Later</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Footer -->
+    <footer class="modern-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon"><i class="fas fa-seedling"></i></div>
+                        <div class="logo-text">Agro<span>Tech</span></div>
+                    </div>
+                    <p>Revolutionizing agricultural trade through transparency, trust, and technology.</p>
+                    <div class="footer-waitlist">
+                        <span class="waitlist-badge">
+                            <i class="fas fa-users"></i>
+                            <span id="footer-waitlist-count">0</span> on waitlist
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Marketplace</h4>
+                    <ul>
+                        <li><a href="#">Browse Produce</a></li>
+                        <li><a href="#">Storage Facilities</a></li>
+                        <li><a href="#">Logistics Services</a></li>
+                        <li><a href="#">Farming Inputs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Get notified about launch and market updates</p>
+                    <form id="footer-newsletter-form" class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 AgroTech Platform. All rights reserved. | 
+                    <a href="#">Privacy Policy</a> | 
+                    <a href="#">Terms of Service</a>
+                </p>
+                <p class="launch-badge">
+                    <i class="fas fa-clock"></i> Launching Q2 2026
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Add Listing Modal (Disabled for waitlist) -->
+    <div class="modal-overlay hidden" id="add-listing-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Coming Soon!</h2>
+                <button class="modal-close" id="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+                <div class="coming-soon-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3>Feature Unavailable</h3>
+                <p>Listing creation will be available at launch. Join our waitlist to get early access!</p>
+                <div class="modal-actions">
+                    <a href="register.html" class="btn primary">Join Waitlist</a>
+                    <button class="btn ghost" id="close-modal-btn">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Modal (Disabled for waitlist) -->
+    <div class="modal-overlay hidden" id="request-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Early Access Required</h2>
+                <button class="modal-close" id="close-request-modal">&times;</button>
+            </div>
+            <div class="modal-body text-center">
+                <div class="coming-soon-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Join Waitlist to Connect</h3>
+                <p>You need to be on our waitlist to send requests to farmers and sellers.</p>
+                <div class="modal-actions">
+                    <a href="register.html" class="btn primary">Join Waitlist</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/marketplace.js"></script>
+    <script src="../../js/waitlist-integration.js"></script>
+</body>
+</html>
